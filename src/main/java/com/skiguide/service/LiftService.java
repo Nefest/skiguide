@@ -11,6 +11,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+import com.skiguide.entity.enums.LiftType;
+import com.skiguide.entity.enums.ObjectStatus;
+import com.skiguide.util.SortUtils;
+
+import org.springframework.data.domain.Sort;
+
+import java.util.Set;
+
 @Service
 public class LiftService {
 
@@ -111,5 +119,37 @@ public class LiftService {
         target.setStatus(source.getStatus());
         target.setOpeningTime(source.getOpeningTime());
         target.setClosingTime(source.getClosingTime());
+    }
+
+
+    public List<Lift> search(
+            String keyword,
+            LiftType type,
+            ObjectStatus status,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = SortUtils.createSort(
+                sortBy,
+                direction,
+                Set.of(
+                        "id",
+                        "name",
+                        "type",
+                        "capacity",
+                        "status",
+                        "openingTime",
+                        "closingTime"
+                ),
+                "name"
+        );
+
+        return liftRepository.search(
+                keyword == null ? "" : keyword.trim(),
+                type,
+                status,
+                sort
+        );
     }
 }

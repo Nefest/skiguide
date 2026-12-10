@@ -11,6 +11,14 @@ import jakarta.persistence.EntityManager;
 
 import java.util.List;
 
+import com.skiguide.entity.enums.Difficulty;
+import com.skiguide.entity.enums.ObjectStatus;
+import com.skiguide.util.SortUtils;
+
+import org.springframework.data.domain.Sort;
+
+import java.util.Set;
+
 @Service
 public class SlopeService {
 
@@ -97,5 +105,36 @@ public class SlopeService {
         target.setElevationDrop(source.getElevationDrop());
         target.setStatus(source.getStatus());
         target.setDescription(source.getDescription());
+    }
+
+
+    public List<Slope> search(
+            String keyword,
+            Difficulty difficulty,
+            ObjectStatus status,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = SortUtils.createSort(
+                sortBy,
+                direction,
+                Set.of(
+                        "id",
+                        "name",
+                        "difficulty",
+                        "length",
+                        "elevationDrop",
+                        "status"
+                ),
+                "name"
+        );
+
+        return slopeRepository.search(
+                keyword == null ? "" : keyword.trim(),
+                difficulty,
+                status,
+                sort
+        );
     }
 }

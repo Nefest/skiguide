@@ -330,7 +330,7 @@ footer {
 }
 
 
-/* CRUD operations */
+/* CRUD */
 
 .page-toolbar {
     display: flex;
@@ -419,4 +419,50 @@ footer {
 .form-group select,
 .form-group textarea {
     box-sizing: border-box;
+}
+
+/* Поиск и фильтры */
+
+.filter-panel {
+    background-color: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid #e1e8ef;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.filter-panel .form-group {
+    margin-bottom: 12px;
+}
+
+.filter-panel label {
+    font-size: 14px;
+    color: #23384d;
+}
+
+.filter-panel .action-buttons {
+    margin-top: 8px;
+}
+
+.data-table th a {
+    color: white;
+    text-decoration: none;
+}
+
+.data-table th a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
 }

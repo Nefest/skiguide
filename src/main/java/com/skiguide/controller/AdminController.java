@@ -23,17 +23,29 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    public String users(Model model) {
+    public String users(
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(required = false) Role role,
+            @RequestParam(defaultValue = "username") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction,
+            Model model
+    ) {
 
         model.addAttribute(
                 "users",
-                userService.findAll()
+                userService.search(
+                        keyword,
+                        role,
+                        sortBy,
+                        direction
+                )
         );
 
-        model.addAttribute(
-                "roles",
-                Role.values()
-        );
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("selectedRole", role);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
+        model.addAttribute("roles", Role.values());
 
         return "admin/users";
     }

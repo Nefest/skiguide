@@ -36,16 +36,47 @@ public class SlopeController {
         );
     }
 
+
     @GetMapping("/slopes")
-    public String list(Model model) {
+    public String list(
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(required = false) Difficulty difficulty,
+            @RequestParam(required = false) ObjectStatus status,
+            @RequestParam(defaultValue = "name") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction,
+            Model model
+    ) {
 
         model.addAttribute(
                 "slopes",
-                slopeService.findAll()
+                slopeService.search(
+                        keyword,
+                        difficulty,
+                        status,
+                        sortBy,
+                        direction
+                )
+        );
+
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("difficulty", difficulty);
+        model.addAttribute("status", status);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
+
+        model.addAttribute(
+                "difficulties",
+                Difficulty.values()
+        );
+
+        model.addAttribute(
+                "statuses",
+                ObjectStatus.values()
         );
 
         return "slopes/list";
     }
+
 
     @GetMapping("/manage/slopes/new")
     public String createForm(Model model) {

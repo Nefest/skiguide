@@ -14,6 +14,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import com.skiguide.util.SortUtils;
+
+import org.springframework.data.domain.Sort;
+
+import java.util.Set;
+
 @Service
 public class UserService {
 
@@ -96,5 +102,26 @@ public class UserService {
         user.setRole(role);
 
         userRepository.save(user);
+    }
+
+    public List<User> search(
+            String keyword,
+            Role role,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = SortUtils.createSort(
+                sortBy,
+                direction,
+                Set.of("id", "username", "email", "role"),
+                "username"
+        );
+
+        return userRepository.search(
+                keyword == null ? "" : keyword.trim(),
+                role,
+                sort
+        );
     }
 }

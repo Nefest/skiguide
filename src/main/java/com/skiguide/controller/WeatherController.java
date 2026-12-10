@@ -12,6 +12,8 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 @Controller
 public class WeatherController {
 
@@ -30,12 +32,36 @@ public class WeatherController {
     }
 
     @GetMapping("/weather")
-    public String list(Model model) {
+    public String list(
+            @RequestParam(required = false) Double minTemp,
+            @RequestParam(required = false) Double maxTemp,
+            @RequestParam(defaultValue = "updatedAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String direction,
+            Model model
+    ) {
 
-        model.addAttribute(
-                "observations",
-                weatherService.findAll()
-        );
+        try {
+
+            model.addAttribute(
+                    "observations",
+                    weatherService.search(
+                            minTemp,
+                            maxTemp,
+                            sortBy,
+                            direction
+                    )
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("observations", List.of());
+        }
+
+        model.addAttribute("minTemp", minTemp);
+        model.addAttribute("maxTemp", maxTemp);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
 
         return "weather/list";
     }

@@ -38,6 +38,102 @@
          th:if="${success}"
          th:text="${success}"></div>
 
+    <form th:action="@{/tariffs}"
+          method="get"
+          class="filter-panel">
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+
+                <label>Поиск тарифа</label>
+
+                <input type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Название или описание">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Максимальная цена, руб.</label>
+
+                <input type="number"
+                       name="maxPrice"
+                       th:value="${maxPrice}"
+                       min="0"
+                       step="0.01"
+                       placeholder="Без ограничений">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Сортировка</label>
+
+                <select name="sortBy">
+
+                    <option value="name"
+                            th:selected="${sortBy == 'name'}">
+                        По названию
+                    </option>
+
+                    <option value="price"
+                            th:selected="${sortBy == 'price'}">
+                        По стоимости
+                    </option>
+
+                    <option value="duration"
+                            th:selected="${sortBy == 'duration'}">
+                        По продолжительности
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Направление</label>
+
+                <select name="direction">
+
+                    <option value="asc"
+                            th:selected="${direction == 'asc'}">
+                        По возрастанию
+                    </option>
+
+                    <option value="desc"
+                            th:selected="${direction == 'desc'}">
+                        По убыванию
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button type="submit" class="btn-edit">
+                Найти
+            </button>
+
+            <a th:href="@{/tariffs}" class="btn-cancel">
+                Сбросить
+            </a>
+
+        </div>
+
+    </form>
+
+    <p>
+        Найдено тарифов:
+        <strong th:text="${#lists.size(tariffs)}"></strong>
+    </p>
+
     <table class="data-table">
 
         <thead>

@@ -12,6 +12,8 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.math.BigDecimal;
+
 @Controller
 public class TariffController {
 
@@ -30,9 +32,28 @@ public class TariffController {
     }
 
     @GetMapping("/tariffs")
-    public String list(Model model) {
+    public String list(
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(defaultValue = "name") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction,
+            Model model
+    ) {
 
-        model.addAttribute("tariffs", tariffService.findAll());
+        model.addAttribute(
+                "tariffs",
+                tariffService.search(
+                        keyword,
+                        maxPrice,
+                        sortBy,
+                        direction
+                )
+        );
+
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("maxPrice", maxPrice);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
 
         return "tariffs/list";
     }

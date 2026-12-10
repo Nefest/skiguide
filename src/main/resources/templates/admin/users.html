@@ -37,8 +37,109 @@
        th:text="${error}">
   </div>
 
+  <form th:action="@{/admin/users}"
+        method="get"
+        class="filter-panel">
+
+    <div class="filter-grid">
+
+      <div class="form-group">
+
+        <label>Поиск пользователя</label>
+
+        <input type="text"
+               name="keyword"
+               th:value="${keyword}"
+               placeholder="Логин или email">
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Роль</label>
+
+        <select name="role">
+
+          <option value="">Все роли</option>
+
+          <option th:each="item : ${roles}"
+                  th:value="${item}"
+                  th:text="${item}"
+                  th:selected="${item == selectedRole}">
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Сортировка</label>
+
+        <select name="sortBy">
+
+          <option value="id"
+                  th:selected="${sortBy == 'id'}">
+            По ID
+          </option>
+
+          <option value="username"
+                  th:selected="${sortBy == 'username'}">
+            По логину
+          </option>
+
+          <option value="email"
+                  th:selected="${sortBy == 'email'}">
+            По электронной почте
+          </option>
+
+          <option value="role"
+                  th:selected="${sortBy == 'role'}">
+            По роли
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Направление</label>
+
+        <select name="direction">
+
+          <option value="asc"
+                  th:selected="${direction == 'asc'}">
+            По возрастанию
+          </option>
+
+          <option value="desc"
+                  th:selected="${direction == 'desc'}">
+            По убыванию
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="action-buttons">
+
+      <button type="submit" class="btn-edit">
+        Найти
+      </button>
+
+      <a th:href="@{/admin/users}" class="btn-cancel">
+        Сбросить
+      </a>
+
+    </div>
+
+  </form>
+
   <p>
-    Всего пользователей:
+    Найдено пользователей:
     <strong th:text="${#lists.size(users)}"></strong>
   </p>
 

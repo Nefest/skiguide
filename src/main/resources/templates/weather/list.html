@@ -38,6 +38,112 @@
          th:if="${success}"
          th:text="${success}"></div>
 
+    <div class="alert-error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/weather}"
+          method="get"
+          class="filter-panel">
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+
+                <label>Температура от, °C</label>
+
+                <input type="number"
+                       name="minTemp"
+                       th:value="${minTemp}"
+                       step="0.1"
+                       placeholder="Не задана">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Температура до, °C</label>
+
+                <input type="number"
+                       name="maxTemp"
+                       th:value="${maxTemp}"
+                       step="0.1"
+                       placeholder="Не задана">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Сортировка</label>
+
+                <select name="sortBy">
+
+                    <option value="updatedAt"
+                            th:selected="${sortBy == 'updatedAt'}">
+                        По дате
+                    </option>
+
+                    <option value="temperature"
+                            th:selected="${sortBy == 'temperature'}">
+                        По температуре
+                    </option>
+
+                    <option value="windSpeed"
+                            th:selected="${sortBy == 'windSpeed'}">
+                        По скорости ветра
+                    </option>
+
+                    <option value="snowDepth"
+                            th:selected="${sortBy == 'snowDepth'}">
+                        По высоте снега
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Направление</label>
+
+                <select name="direction">
+
+                    <option value="asc"
+                            th:selected="${direction == 'asc'}">
+                        По возрастанию
+                    </option>
+
+                    <option value="desc"
+                            th:selected="${direction == 'desc'}">
+                        По убыванию
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button type="submit" class="btn-edit">
+                Найти
+            </button>
+
+            <a th:href="@{/weather}" class="btn-cancel">
+                Сбросить
+            </a>
+
+        </div>
+
+    </form>
+
+    <p>
+        Найдено наблюдений:
+        <strong th:text="${#lists.size(observations)}"></strong>
+    </p>
+
     <table class="data-table">
 
         <thead>

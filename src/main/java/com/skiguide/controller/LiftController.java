@@ -34,9 +34,34 @@ public class LiftController {
     }
 
     @GetMapping("/lifts")
-    public String list(Model model) {
+    public String list(
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(required = false) LiftType type,
+            @RequestParam(required = false) ObjectStatus status,
+            @RequestParam(defaultValue = "name") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction,
+            Model model
+    ) {
 
-        model.addAttribute("lifts", liftService.findAll());
+        model.addAttribute(
+                "lifts",
+                liftService.search(
+                        keyword,
+                        type,
+                        status,
+                        sortBy,
+                        direction
+                )
+        );
+
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("type", type);
+        model.addAttribute("status", status);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
+
+        model.addAttribute("types", LiftType.values());
+        model.addAttribute("statuses", ObjectStatus.values());
 
         return "lifts/list";
     }

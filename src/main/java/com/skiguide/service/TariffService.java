@@ -9,6 +9,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+import com.skiguide.util.SortUtils;
+
+import org.springframework.data.domain.Sort;
+
+import java.math.BigDecimal;
+import java.util.Set;
+
 @Service
 public class TariffService {
 
@@ -50,5 +57,26 @@ public class TariffService {
     @Transactional
     public void delete(Long id) {
         tariffRepository.delete(findById(id));
+    }
+
+    public List<Tariff> search(
+            String keyword,
+            BigDecimal maxPrice,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = SortUtils.createSort(
+                sortBy,
+                direction,
+                Set.of("id", "name", "price", "duration"),
+                "name"
+        );
+
+        return tariffRepository.search(
+                keyword == null ? "" : keyword.trim(),
+                maxPrice,
+                sort
+        );
     }
 }

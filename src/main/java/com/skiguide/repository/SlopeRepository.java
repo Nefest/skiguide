@@ -8,6 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 public interface SlopeRepository
         extends JpaRepository<Slope, Long> {
 
@@ -20,4 +24,23 @@ public interface SlopeRepository
     long countByStatus(ObjectStatus status);
 
     boolean existsByName(String name);
+
+
+    @Query("""
+    SELECT s FROM Slope s
+    WHERE (
+        LOWER(s.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        OR LOWER(COALESCE(s.description, ''))
+            LIKE LOWER(CONCAT('%', :keyword, '%'))
+    )
+    AND (:difficulty IS NULL OR s.difficulty = :difficulty)
+    AND (:status IS NULL OR s.status = :status)
+    """)
+    List<Slope> search(
+            @Param("keyword") String keyword,
+            @Param("difficulty") Difficulty difficulty,
+            @Param("status") ObjectStatus status,
+            Sort sort
+    );
+
 }

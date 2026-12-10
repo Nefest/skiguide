@@ -8,6 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 public interface LiftRepository
         extends JpaRepository<Lift, Long> {
 
@@ -20,4 +24,19 @@ public interface LiftRepository
     long countByStatus(ObjectStatus status);
 
     boolean existsByName(String name);
+
+    @Query("""
+    SELECT l FROM Lift l
+    WHERE LOWER(l.name)
+        LIKE LOWER(CONCAT('%', :keyword, '%'))
+    AND (:type IS NULL OR l.type = :type)
+    AND (:status IS NULL OR l.status = :status)
+    """)
+    List<Lift> search(
+            @Param("keyword") String keyword,
+            @Param("type") LiftType type,
+            @Param("status") ObjectStatus status,
+            Sort sort
+    );
+
 }

@@ -42,6 +42,130 @@
          th:if="${error}"
          th:text="${error}"></div>
 
+    <form th:action="@{/lifts}"
+          method="get"
+          class="filter-panel">
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+
+                <label>Поиск</label>
+
+                <input type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Название подъёмника">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Тип подъёмника</label>
+
+                <select name="type">
+
+                    <option value="">Все типы</option>
+
+                    <option th:each="item : ${types}"
+                            th:value="${item}"
+                            th:text="${item}"
+                            th:selected="${item == type}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Статус</label>
+
+                <select name="status">
+
+                    <option value="">Все статусы</option>
+
+                    <option th:each="item : ${statuses}"
+                            th:value="${item}"
+                            th:text="${item}"
+                            th:selected="${item == status}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Сортировка</label>
+
+                <select name="sortBy">
+
+                    <option value="name"
+                            th:selected="${sortBy == 'name'}">
+                        По названию
+                    </option>
+
+                    <option value="capacity"
+                            th:selected="${sortBy == 'capacity'}">
+                        По пропускной способности
+                    </option>
+
+                    <option value="openingTime"
+                            th:selected="${sortBy == 'openingTime'}">
+                        По времени открытия
+                    </option>
+
+                    <option value="closingTime"
+                            th:selected="${sortBy == 'closingTime'}">
+                        По времени закрытия
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Направление</label>
+
+                <select name="direction">
+
+                    <option value="asc"
+                            th:selected="${direction == 'asc'}">
+                        По возрастанию
+                    </option>
+
+                    <option value="desc"
+                            th:selected="${direction == 'desc'}">
+                        По убыванию
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button class="btn-edit" type="submit">
+                Найти
+            </button>
+
+            <a class="btn-cancel" th:href="@{/lifts}">
+                Сбросить
+            </a>
+
+        </div>
+
+    </form>
+
+    <p>
+        Найдено подъёмников:
+        <strong th:text="${#lists.size(lifts)}"></strong>
+    </p>
+
     <div class="table-wrapper">
 
         <table class="data-table">
