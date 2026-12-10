@@ -82,3 +82,62 @@ footer {
     color: #637587;
     padding: 25px;
 }
+
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e1e8ef;
+}
+
+.data-table th {
+    background-color: #142d45;
+    color: white;
+}
+
+.data-table tr:hover {
+    background-color: #f0f5fa;
+}
+
+.difficulty {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.difficulty.green {
+    background-color: #29965a;
+}
+
+.difficulty.blue {
+    background-color: #367dd8;
+}
+
+.difficulty.red {
+    background-color: #d74848;
+}
+
+.difficulty.black {
+    background-color: #252525;
+}
+
+.status-open {
+    color: #29965a;
+    font-weight: bold;
+}
+
+.status-closed {
+    color: #d74848;
+    font-weight: bold;
+}

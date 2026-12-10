@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Горнолыжные трассы — SkiGuide</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>SkiGuide</h1>
+        <span>Каталог горнолыжных трасс</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/}">← На главную</a>
+
+    <h2>Горнолыжные трассы</h2>
+
+    <table class="data-table">
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Сложность</th>
+            <th>Длина, м</th>
+            <th>Перепад высот, м</th>
+            <th>Статус</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="slope : ${slopes}">
+
+            <td th:text="${slope.id}"></td>
+
+            <td th:text="${slope.name}"></td>
+
+            <td>
+                <span class="difficulty"
+                      th:classappend="${slope.difficulty.name().toLowerCase()}"
+                      th:text="${slope.difficulty}">
+                </span>
+            </td>
+
+            <td th:text="${slope.length}"></td>
+
+            <td th:text="${slope.elevationDrop}"></td>
+
+            <td th:switch="${slope.status.name()}">
+
+                <span th:case="'OPEN'"
+                      class="status-open">Открыта</span>
+
+                <span th:case="'CLOSED'"
+                      class="status-closed">Закрыта</span>
+
+                <span th:case="'MAINTENANCE'">
+                    Обслуживание
+                </span>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <p th:if="${#lists.isEmpty(slopes)}">
+        Трассы не найдены.
+    </p>
+
+</main>
+
+<footer>
+    SkiGuide — учебный проект
+</footer>
+
+</body>
+</html>
