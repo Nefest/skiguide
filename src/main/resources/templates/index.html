@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
 
@@ -15,11 +16,60 @@
 
 <body>
 
+
 <header class="header">
-    <div class="container">
-        <h1 th:text="${title}">SkiGuide</h1>
-        <span>Горнолыжный курорт</span>
+
+    <div class="container header-content">
+
+        <div>
+            <h1>SkiGuide</h1>
+            <span>Горнолыжный курорт</span>
+        </div>
+
+        <div class="user-panel">
+            <div>
+                Пользователь:
+                <strong sec:authentication="name"></strong>
+            </div>
+
+            <small sec:authorize="hasRole('VISITOR')">
+                Посетитель
+            </small>
+
+            <small sec:authorize="hasRole('EMPLOYEE')">
+                Сотрудник
+            </small>
+
+            <small sec:authorize="hasRole('ADMIN')">
+                Администратор
+            </small>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">
+                    Выйти
+                </button>
+            </form>
+        </div>
     </div>
+
+    <nav class="navigation container">
+
+        <a th:href="@{/}">Главная</a>
+
+        <a th:href="@{/slopes}">Трассы</a>
+
+        <a th:href="@{/lifts}">Подъёмники</a>
+
+        <a th:href="@{/tariffs}">Тарифы</a>
+
+        <a th:href="@{/weather}">Погода</a>
+
+        <a th:href="@{/admin/users}"
+           sec:authorize="hasRole('ADMIN')">
+            Пользователи
+        </a>
+
+    </nav>
 </header>
 
 <main class="container">

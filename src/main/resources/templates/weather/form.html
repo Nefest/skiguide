@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Погодное наблюдение — SkiGuide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="container">
+
+    <a th:href="@{/weather}">← К погодным наблюдениям</a>
+
+    <div class="editor-card">
+
+        <h2 th:text="${editMode}
+            ? 'Редактирование наблюдения'
+            : 'Добавление наблюдения'"></h2>
+
+        <form th:object="${weather}"
+              th:action="${editMode}
+                ? @{/manage/weather/{id}/edit(id=${recordId})}
+                : @{/manage/weather/new}"
+              method="post">
+
+            <div class="form-group">
+
+                <label>Температура, °C</label>
+
+                <input type="number"
+                       th:field="*{temperature}"
+                       step="0.1"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{temperature}"></small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Скорость ветра, м/с</label>
+
+                <input type="number"
+                       th:field="*{windSpeed}"
+                       min="0"
+                       step="0.1"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{windSpeed}"></small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Высота снежного покрова, см</label>
+
+                <input type="number"
+                       th:field="*{snowDepth}"
+                       min="0"
+                       required>
+
+                <small class="field-error"
+                       th:errors="*{snowDepth}"></small>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button class="btn-add" type="submit">
+                    Сохранить
+                </button>
+
+                <a class="btn-cancel" th:href="@{/weather}">
+                    Отмена
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

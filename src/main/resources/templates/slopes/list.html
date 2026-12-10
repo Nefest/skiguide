@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -22,59 +24,119 @@
 
     <a th:href="@{/}">← На главную</a>
 
-    <h2>Горнолыжные трассы</h2>
+    <div class="page-toolbar">
 
-    <table class="data-table">
+        <h2>Горнолыжные трассы</h2>
 
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Название</th>
-            <th>Сложность</th>
-            <th>Длина, м</th>
-            <th>Перепад высот, м</th>
-            <th>Статус</th>
-        </tr>
-        </thead>
+        <a class="btn-add"
+           th:href="@{/manage/slopes/new}"
+           sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+            + Добавить трассу
+        </a>
 
-        <tbody>
+    </div>
 
-        <tr th:each="slope : ${slopes}">
+    <div class="alert-success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
 
-            <td th:text="${slope.id}"></td>
+    <div class="alert-error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
 
-            <td th:text="${slope.name}"></td>
+    <p>
+        Всего трасс:
+        <strong th:text="${#lists.size(slopes)}"></strong>
+    </p>
 
-            <td>
-                <span class="difficulty"
-                      th:classappend="${slope.difficulty.name().toLowerCase()}"
-                      th:text="${slope.difficulty}">
-                </span>
-            </td>
+    <div class="table-wrapper">
 
-            <td th:text="${slope.length}"></td>
+        <table class="data-table">
 
-            <td th:text="${slope.elevationDrop}"></td>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Сложность</th>
+                <th>Длина, м</th>
+                <th>Перепад, м</th>
+                <th>Статус</th>
+                <th>Описание</th>
 
-            <td th:switch="${slope.status.name()}">
+                <th sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+                    Действия
+                </th>
+            </tr>
+            </thead>
 
-                <span th:case="'OPEN'"
-                      class="status-open">Открыта</span>
+            <tbody>
 
-                <span th:case="'CLOSED'"
-                      class="status-closed">Закрыта</span>
+            <tr th:each="slope : ${slopes}">
 
-                <span th:case="'MAINTENANCE'">
-                    Обслуживание
-                </span>
+                <td th:text="${slope.id}"></td>
 
-            </td>
+                <td th:text="${slope.name}"></td>
 
-        </tr>
+                <td>
+                    <span class="difficulty"
+                          th:classappend="${slope.difficulty.name().toLowerCase()}"
+                          th:text="${slope.difficulty}">
+                    </span>
+                </td>
 
-        </tbody>
+                <td th:text="${slope.length}"></td>
 
-    </table>
+                <td th:text="${slope.elevationDrop}"></td>
+
+                <td th:switch="${slope.status.name()}">
+
+                    <span th:case="'OPEN'"
+                          class="status-open">Открыта</span>
+
+                    <span th:case="'CLOSED'"
+                          class="status-closed">Закрыта</span>
+
+                    <span th:case="'MAINTENANCE'">
+                        Обслуживание
+                    </span>
+
+                </td>
+
+                <td th:text="${slope.description}"></td>
+
+                <td sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+
+                    <div class="action-buttons">
+
+                        <a class="btn-edit"
+                           th:href="@{/manage/slopes/{id}/edit(id=${slope.id})}">
+                            Изменить
+                        </a>
+
+                        <form th:action="@{/manage/slopes/{id}/delete(id=${slope.id})}"
+                              method="post"
+                              onsubmit="return confirm('Удалить эту трассу?');">
+
+                            <button type="submit"
+                                    class="btn-delete">
+                                Удалить
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
     <p th:if="${#lists.isEmpty(slopes)}">
         Трассы не найдены.

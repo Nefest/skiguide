@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Подъёмники — SkiGuide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>SkiGuide</h1>
+        <span>Подъёмники курорта</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/}">← На главную</a>
+
+    <div class="page-toolbar">
+
+        <h2>Подъёмники</h2>
+
+        <a class="btn-add"
+           th:href="@{/manage/lifts/new}"
+           sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+            + Добавить подъёмник
+        </a>
+
+    </div>
+
+    <div class="alert-success"
+         th:if="${success}"
+         th:text="${success}"></div>
+
+    <div class="alert-error"
+         th:if="${error}"
+         th:text="${error}"></div>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Чел./час</th>
+                <th>Статус</th>
+                <th>Открытие</th>
+                <th>Закрытие</th>
+
+                <th sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+                    Действия
+                </th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="lift : ${lifts}">
+
+                <td th:text="${lift.id}"></td>
+                <td th:text="${lift.name}"></td>
+                <td th:text="${lift.type}"></td>
+                <td th:text="${lift.capacity}"></td>
+                <td th:text="${lift.status}"></td>
+                <td th:text="${lift.openingTime}"></td>
+                <td th:text="${lift.closingTime}"></td>
+
+                <td sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+
+                    <div class="action-buttons">
+
+                        <a class="btn-edit"
+                           th:href="@{/manage/lifts/{id}/edit(id=${lift.id})}">
+                            Изменить
+                        </a>
+
+                        <form method="post"
+                              th:action="@{/manage/lifts/{id}/delete(id=${lift.id})}"
+                              onsubmit="return confirm('Удалить подъёмник?');">
+
+                            <button class="btn-delete"
+                                    type="submit">
+                                Удалить
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(lifts)}">
+        Подъёмники не найдены.
+    </p>
+
+</main>
+
+</body>
+</html>

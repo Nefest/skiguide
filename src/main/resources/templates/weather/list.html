@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Погода — SkiGuide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>SkiGuide</h1>
+        <span>Погодные условия</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/}">← На главную</a>
+
+    <div class="page-toolbar">
+
+        <h2>История погодных наблюдений</h2>
+
+        <a class="btn-add"
+           th:href="@{/manage/weather/new}"
+           sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+            + Добавить наблюдение
+        </a>
+
+    </div>
+
+    <div class="alert-success"
+         th:if="${success}"
+         th:text="${success}"></div>
+
+    <table class="data-table">
+
+        <thead>
+        <tr>
+            <th>Дата и время</th>
+            <th>Температура, °C</th>
+            <th>Ветер, м/с</th>
+            <th>Снег, см</th>
+
+            <th sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+                Действия
+            </th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="weather : ${observations}">
+
+            <td th:text="${#temporals.format(
+                weather.updatedAt, 'dd.MM.yyyy HH:mm')}">
+            </td>
+
+            <td th:text="${weather.temperature}"></td>
+            <td th:text="${weather.windSpeed}"></td>
+            <td th:text="${weather.snowDepth}"></td>
+
+            <td sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+
+                <div class="action-buttons">
+
+                    <a class="btn-edit"
+                       th:href="@{/manage/weather/{id}/edit(id=${weather.id})}">
+                        Изменить
+                    </a>
+
+                    <form method="post"
+                          th:action="@{/manage/weather/{id}/delete(id=${weather.id})}"
+                          onsubmit="return confirm('Удалить наблюдение?');">
+
+                        <button class="btn-delete" type="submit">
+                            Удалить
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <p th:if="${#lists.isEmpty(observations)}">
+        Погодные данные отсутствуют.
+    </p>
+
+</main>
+
+</body>
+</html>

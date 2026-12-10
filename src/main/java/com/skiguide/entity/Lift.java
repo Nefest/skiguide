@@ -8,6 +8,8 @@ import jakarta.validation.constraints.*;
 
 import java.time.LocalTime;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 @Entity
 @Table(name = "lifts")
 public class Lift {
@@ -36,10 +38,12 @@ public class Lift {
 
     @NotNull
     @Column(nullable = false)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
     private LocalTime openingTime;
 
     @NotNull
     @Column(nullable = false)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
     private LocalTime closingTime;
 
     public String getName() {

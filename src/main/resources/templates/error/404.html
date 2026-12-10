@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Страница не найдена — SkiGuide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        <h1>404</h1>
+    </div>
+
+    <h2>Объект не найден</h2>
+
+    <p>
+        Запрашиваемая страница или запись
+        не существует либо была удалена.
+    </p>
+
+    <a th:href="@{/}">
+        Вернуться на главную
+    </a>
+
+</div>
+
+</body>
+</html>

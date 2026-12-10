@@ -1,10 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+
+  <title>Пользователи — SkiGuide</title>
+
+  <link rel="stylesheet"
+        th:href="@{/css/style.css}">
 </head>
+
 <body>
-$END$
+
+<header class="header">
+  <div class="container">
+    <h1>SkiGuide</h1>
+    <span>Панель администратора</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <a th:href="@{/}">← На главную</a>
+
+  <h2>Управление пользователями</h2>
+
+  <div class="alert-success"
+       th:if="${success}"
+       th:text="${success}">
+  </div>
+
+  <div class="alert-error"
+       th:if="${error}"
+       th:text="${error}">
+  </div>
+
+  <p>
+    Всего пользователей:
+    <strong th:text="${#lists.size(users)}"></strong>
+  </p>
+
+  <table class="data-table">
+
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Логин</th>
+      <th>Электронная почта</th>
+      <th>Текущая роль</th>
+      <th>Изменение роли</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="user : ${users}">
+
+      <td th:text="${user.id}"></td>
+
+      <td th:text="${user.username}"></td>
+
+      <td th:text="${user.email}"></td>
+
+      <td th:text="${user.role}"></td>
+
+      <td>
+
+        <form th:if="${user.username != #authentication.name}"
+              th:action="@{/admin/users/{id}/role(id=${user.id})}"
+              method="post"
+              class="role-form">
+
+          <select name="role">
+
+            <option th:each="role : ${roles}"
+                    th:value="${role}"
+                    th:text="${role}"
+                    th:selected="${role == user.role}">
+            </option>
+
+          </select>
+
+          <button type="submit">
+            Сохранить
+          </button>
+
+        </form>
+
+        <span th:if="${user.username == #authentication.name}">
+                    Текущий пользователь
+                </span>
+
+      </td>
+
+    </tr>
+
+    </tbody>
+
+  </table>
+
+</main>
+
+<footer>
+  SkiGuide — учебный проект
+</footer>
+
 </body>
 </html>

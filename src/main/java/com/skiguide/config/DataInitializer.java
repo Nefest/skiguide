@@ -12,7 +12,10 @@ import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.List;
 
+import org.springframework.context.annotation.Profile;
+
 @Configuration
+@Profile("demo")
 public class DataInitializer {
 
     @Bean

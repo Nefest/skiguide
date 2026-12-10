@@ -20,6 +20,7 @@ public class Tariff {
     @NotNull
     @DecimalMin(value = "0.00")
     @Column(nullable = false, precision = 10, scale = 2)
+    @Digits(integer = 8, fraction = 2)
     private BigDecimal price;
 
     @Positive(message = "Продолжительность должна быть положительной")

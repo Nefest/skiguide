@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Тарифы — SkiGuide</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>SkiGuide</h1>
+        <span>Тарифы курорта</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/}">← На главную</a>
+
+    <div class="page-toolbar">
+
+        <h2>Тарифы и услуги</h2>
+
+        <a class="btn-add"
+           th:href="@{/manage/tariffs/new}"
+           sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+            + Добавить тариф
+        </a>
+
+    </div>
+
+    <div class="alert-success"
+         th:if="${success}"
+         th:text="${success}"></div>
+
+    <table class="data-table">
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Цена, руб.</th>
+            <th>Продолжительность, ч</th>
+            <th>Описание</th>
+
+            <th sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+                Действия
+            </th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="tariff : ${tariffs}">
+
+            <td th:text="${tariff.id}"></td>
+            <td th:text="${tariff.name}"></td>
+            <td th:text="${tariff.price}"></td>
+            <td th:text="${tariff.duration}"></td>
+            <td th:text="${tariff.description}"></td>
+
+            <td sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+
+                <div class="action-buttons">
+
+                    <a class="btn-edit"
+                       th:href="@{/manage/tariffs/{id}/edit(id=${tariff.id})}">
+                        Изменить
+                    </a>
+
+                    <form method="post"
+                          th:action="@{/manage/tariffs/{id}/delete(id=${tariff.id})}"
+                          onsubmit="return confirm('Удалить тариф?');">
+
+                        <button class="btn-delete" type="submit">
+                            Удалить
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <p th:if="${#lists.isEmpty(tariffs)}">
+        Тарифы не найдены.
+    </p>
+
+</main>
+
+</body>
+</html>

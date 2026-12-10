@@ -141,3 +141,282 @@ footer {
     color: #d74848;
     font-weight: bold;
 }
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #142d45,
+        #438cc7
+    );
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background-color: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-logo h1 {
+    font-size: 36px;
+    color: #142d45;
+    margin: 0;
+}
+
+.auth-logo p {
+    color: #637587;
+    margin: 0;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd7e2;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #438cc7;
+    box-shadow: 0 0 0 3px rgba(67, 140, 199, 0.15);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    background-color: #235d8c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #173b60;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: #235d8c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.alert-error {
+    background-color: #fce8e8;
+    color: #b52c2c;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+}
+
+.alert-success {
+    background-color: #e4f4e8;
+    color: #28743b;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+}
+
+.field-error {
+    display: block;
+    color: #b52c2c;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.user-panel {
+    text-align: right;
+}
+
+.user-panel small {
+    color: #b7d4ee;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 6px;
+    padding: 7px 15px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 0;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+}
+
+.navigation a:hover {
+    color: #b7d4ee;
+}
+
+.role-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.role-form select {
+    padding: 8px;
+    border: 1px solid #ccd7e2;
+    border-radius: 5px;
+}
+
+.role-form button {
+    background-color: #235d8c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+
+/* CRUD operations */
+
+.page-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.btn-add,
+.btn-edit,
+.btn-delete,
+.btn-cancel {
+    display: inline-block;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-add {
+    background-color: #29965a;
+    color: white;
+}
+
+.btn-edit {
+    background-color: #235d8c;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #d74848;
+    color: white;
+}
+
+.btn-cancel {
+    background-color: #e1e8ef;
+    color: #23384d;
+}
+
+.btn-add:hover,
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-cancel:hover {
+    filter: brightness(0.9);
+}
+
+.editor-card {
+    max-width: 700px;
+    margin: 25px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd7e2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    box-sizing: border-box;
+}
