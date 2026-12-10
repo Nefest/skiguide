@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title th:text="${title}">SkiGuide</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1 th:text="${title}">SkiGuide</h1>
+        <span>Горнолыжный курорт</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h2>Добро пожаловать в SkiGuide!</h2>
+
+        <p th:text="${description}">
+            Информационно-справочная система
+        </p>
+
+        <p>
+            Планируйте свой отдых, узнавайте
+            информацию о трассах, подъёмниках
+            и услугах курорта.
+        </p>
+    </section>
+
+    <section class="cards">
+
+        <article class="card">
+            <h3>Горнолыжные трассы</h3>
+            <p>
+                Сложность, протяжённость
+                и состояние трасс.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>Подъёмники</h3>
+            <p>
+                Режим работы и доступность
+                подъёмников.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>Тарифы</h3>
+            <p>
+                Стоимость ски-пассов
+                и услуг курорта.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="status">
+        Приложение успешно запущено.
+    </section>
+
+</main>
+
+<footer>
+    SkiGuide — учебный проект
+</footer>
+
+</body>
+</html>
