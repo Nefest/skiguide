@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(pageTitle)">
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title th:text="${pageTitle + ' — SkiGuide'}">
+        SkiGuide
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<header class="site-header" th:fragment="header">
+
+    <div class="container header-content">
+
+        <a class="brand" th:href="@{/}">
+            SkiGuide
+        </a>
+
+        <nav class="site-nav">
+
+            <a th:href="@{/}">Главная</a>
+            <a th:href="@{/slopes}">Трассы</a>
+            <a th:href="@{/lifts}">Подъёмники</a>
+            <a th:href="@{/tariffs}">Тарифы</a>
+            <a th:href="@{/weather}">Погода</a>
+            <a th:href="@{/favorites}">Избранное</a>
+
+            <a th:href="@{/admin/users}"
+               sec:authorize="hasRole('ADMIN')">
+                Пользователи
+            </a>
+
+            <a th:href="@{/about}">Об авторе</a>
+
+        </nav>
+
+        <div class="account-panel"
+             sec:authorize="isAuthenticated()">
+
+            <span sec:authentication="name"></span>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="logout-button" type="submit">
+                    Выйти
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</header>
+
+<footer class="site-footer" th:fragment="footer">
+
+    <div class="container footer-content">
+
+        <div>
+            <strong>SkiGuide</strong>
+            <p>Информационно-справочная система
+                горнолыжного курорта</p>
+        </div>
+
+        <div>
+            <a th:href="@{/about}">Об авторе</a>
+            <p>2026 — Учебный проект</p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

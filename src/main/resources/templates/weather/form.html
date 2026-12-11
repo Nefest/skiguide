@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Погодное наблюдение — SkiGuide</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Горнолыжные трассы')}">
 </head>
 
 <body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
 
 <main class="container">
 
@@ -85,6 +85,9 @@
     </div>
 
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
 
 </body>
 </html>

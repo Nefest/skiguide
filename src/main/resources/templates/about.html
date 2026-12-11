@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Об авторе')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
+
+<main class="container dashboard">
+
+    <div class="about-card">
+
+        <div class="author-avatar">SG</div>
+
+        <h1>Об авторе</h1>
+
+        <h2>Олтян Егор Николаевич</h2>
+
+        <p>Студент группы: ТРПО24-2</p>
+
+        <p>Образовательная организация: Финансовый универститет при Правительстве Российской Федерации</p>
+
+        <hr>
+
+        <h2>О проекте</h2>
+
+        <p>
+            SkiGuide — информационно-справочная
+            система горнолыжного курорта,
+            разработанная в рамках курсового проекта.
+        </p>
+
+        <p>
+            Система предназначена для хранения,
+            обработки и предоставления информации
+            о горнолыжных трассах, подъёмниках,
+            тарифах и погодных условиях.
+        </p>
+
+        <h2>Используемые технологии</h2>
+
+        <div class="technology-list">
+
+            <span>Java 21</span>
+            <span>Spring Boot</span>
+            <span>Spring Security</span>
+            <span>Spring Data JPA</span>
+            <span>Hibernate</span>
+            <span>PostgreSQL</span>
+            <span>Thymeleaf</span>
+            <span>HTML / CSS</span>
+            <span>Maven</span>
+
+        </div>
+
+        <h2>Контактная информация</h2>
+
+        <p>Email: 245209@edu.fa.ru</p>
+
+        <p>Год разработки: 2026</p>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
+
+</body>
+</html>

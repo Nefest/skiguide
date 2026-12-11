@@ -12,6 +12,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 public interface UserRepository
         extends JpaRepository<User, Long> {
 
@@ -41,5 +44,14 @@ public interface UserRepository
             @Param("keyword") String keyword,
             @Param("role") Role role,
             Sort sort
+    );
+
+    @Query("""
+    SELECT DISTINCT u FROM User u
+    LEFT JOIN FETCH u.favorites
+    WHERE u.username = :username
+    """)
+    Optional<User> findWithFavoritesByUsername(
+            @Param("username") String username
     );
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Информация о трассе')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
+
+<main class="container dashboard">
+
+    <a th:href="@{/slopes}">← К каталогу трасс</a>
+
+    <div class="editor-card">
+
+        <h2 th:text="${slope.name}"></h2>
+
+        <span class="difficulty"
+              th:classappend="${slope.difficulty.name().toLowerCase()}"
+              th:text="${slope.difficulty.label}">
+        </span>
+
+        <p th:text="${slope.description}"></p>
+
+        <p>
+            Длина:
+            <strong th:text="${slope.length + ' м'}"></strong>
+        </p>
+
+        <p>
+            Перепад высот:
+            <strong th:text="${slope.elevationDrop + ' м'}"></strong>
+        </p>
+
+        <h3>Обслуживающие подъёмники</h3>
+
+        <div class="connection-item"
+             th:each="lift : ${slope.lifts}">
+
+            <strong th:text="${lift.name}"></strong>
+
+            <p th:text="${lift.type.label}"></p>
+
+            <p th:text="${lift.status.label}"></p>
+
+        </div>
+
+        <p th:if="${#sets.isEmpty(slope.lifts)}">
+            Подъёмники не назначены.
+        </p>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
+
+</body>
+</html>

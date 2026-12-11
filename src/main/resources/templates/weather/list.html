@@ -3,13 +3,13 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Погода — SkiGuide</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Горнолыжные трассы')}">
 </head>
 
 <body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
 
 <header class="header">
     <div class="container">
@@ -205,6 +205,9 @@
     </p>
 
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
 
 </body>
 </html>

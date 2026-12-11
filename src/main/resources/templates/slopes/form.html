@@ -1,21 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Управление трассой — SkiGuide</title>
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Горнолыжные трассы')}">
 </head>
 
 <body>
 
-<header class="header">
-    <div class="container">
-        <h1>SkiGuide</h1>
-        <span>Управление трассами</span>
-    </div>
+<header th:replace="~{fragments/layout :: header}">
 </header>
 
 <main class="container">
@@ -65,7 +56,7 @@
 
                     <option th:each="difficulty : ${difficulties}"
                             th:value="${difficulty}"
-                            th:text="${difficulty}">
+                            th:text="${difficulty.label}">
                     </option>
 
                 </select>
@@ -111,7 +102,7 @@
 
                     <option th:each="status : ${statuses}"
                             th:value="${status}"
-                            th:text="${status}">
+                            th:text="${status.label}">
                     </option>
 
                 </select>
@@ -148,6 +139,9 @@
     </div>
 
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
 
 </body>
 </html>

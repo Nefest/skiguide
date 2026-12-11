@@ -466,3 +466,424 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* Глобальный вывод */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f5fa;
+    color: #23384d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 92%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+main {
+    flex: 1;
+}
+
+/* Навигация */
+
+.site-header {
+    background: #142d45;
+    color: white;
+    padding: 18px 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.site-nav a {
+    color: #dce8f2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.site-nav a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.account-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-panel form {
+    margin: 0;
+}
+
+.logout-button {
+    padding: 8px 14px;
+    border: 1px solid #9bc5e5;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+/* Hero */
+
+.resort-hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 45, 69, 0.88),
+            rgba(20, 45, 69, 0.25)
+        ),
+        url('../images/mountains.jpeg')
+        center / cover no-repeat;
+
+    background-color: #142d45;
+}
+
+.hero-content {
+    padding: 60px 0;
+}
+
+.hero-caption {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #b7d4ee;
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    max-width: 750px;
+    margin: 18px 0;
+}
+
+.hero-content p {
+    max-width: 580px;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: white;
+    color: #142d45;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    padding: 35px 0 50px;
+}
+
+.dashboard h2 {
+    margin: 30px 0 20px;
+}
+
+.metric-grid,
+.section-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.metric-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.section-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.metric-card,
+.section-card {
+    background: white;
+    border: 1px solid #e1e8ef;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(20, 45, 69, 0.05);
+}
+
+.metric-card span {
+    display: block;
+    color: #637587;
+    font-size: 14px;
+}
+
+.metric-card strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 12px;
+    color: #142d45;
+}
+
+.section-card {
+    display: block;
+    text-decoration: none;
+    color: #23384d;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.section-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20, 45, 69, 0.12);
+}
+
+.section-icon {
+    font-size: 34px;
+    color: #3679ae;
+}
+
+.section-card p {
+    color: #637587;
+    line-height: 1.5;
+}
+
+.section-link {
+    color: #235d8c;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.site-footer {
+    margin-top: auto;
+    background: #142d45;
+    color: #b7d4ee;
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.site-footer a,
+.site-footer strong {
+    color: white;
+}
+
+/* Отзывчивый внешний вид */
+
+@media (max-width: 768px) {
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-nav {
+        gap: 12px;
+    }
+
+    .resort-hero {
+        min-height: 320px;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metric-card {
+        padding: 16px;
+    }
+
+    .metric-card strong {
+        font-size: 24px;
+    }
+
+    .section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-card {
+        padding: 20px;
+    }
+}
+
+/* Цвета трасс */
+
+.difficulty {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.difficulty.green {
+    background: #29965a;
+}
+
+.difficulty.blue {
+    background: #367dd8;
+}
+
+.difficulty.red {
+    background: #d74848;
+}
+
+.difficulty.black {
+    background: #252525;
+}
+
+/* Избранное */
+
+.favorite-button {
+    border: none;
+    background: #fff3d6;
+    color: #b88719;
+    border-radius: 8px;
+    padding: 5px 14px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.favorite-button:hover {
+    background: #ffe3a3;
+}
+
+.empty-state {
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    padding: 50px 20px;
+    margin: 25px 0;
+}
+
+.favorite-button {
+    background: transparent;
+    border: 1px solid #dce4ec;
+    color: #94a3b8;
+    border-radius: 8px;
+    padding: 5px 14px;
+    font-size: 26px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-button.active {
+    background: #fff3d6;
+    border-color: #e8c66a;
+    color: #d4a017;
+}
+
+.favorite-button:hover {
+    background: #ffe8ad;
+    color: #d4a017;
+}
+
+/* Соединения */
+
+.connection-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e1e8ef;
+    border-radius: 8px;
+}
+
+.connection-item label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.connection-item input {
+    width: 18px;
+    height: 18px;
+}
+
+.connection-item span {
+    color: #637587;
+    font-size: 14px;
+}
+
+/* Об авторе */
+
+.about-card {
+    max-width: 850px;
+    margin: 20px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(20, 45, 69, 0.08);
+}
+
+.about-card p {
+    line-height: 1.7;
+}
+
+.author-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #142d45;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.technology-list span {
+    background: #e7f0f8;
+    color: #235d8c;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.about-card hr {
+    border: none;
+    border-top: 1px solid #e1e8ef;
+    margin: 25px 0;
+}

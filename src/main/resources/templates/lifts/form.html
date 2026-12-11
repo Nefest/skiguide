@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Управление подъёмником — SkiGuide</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Горнолыжные трассы')}">
 </head>
 
 <body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
 
 <main class="container">
 
@@ -46,7 +46,7 @@
 
                     <option th:each="type : ${types}"
                             th:value="${type}"
-                            th:text="${type}">
+                            th:text="${type.label}">
                     </option>
 
                 </select>
@@ -78,7 +78,7 @@
 
                     <option th:each="status : ${statuses}"
                             th:value="${status}"
-                            th:text="${status}">
+                            th:text="${status.label}">
                     </option>
 
                 </select>
@@ -131,6 +131,9 @@
     </div>
 
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
 
 </body>
 </html>

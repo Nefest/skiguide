@@ -3,21 +3,12 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Горнолыжные трассы — SkiGuide</title>
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Горнолыжные трассы')}">
 </head>
 
 <body>
 
-<header class="header">
-    <div class="container">
-        <h1>SkiGuide</h1>
-        <span>Каталог горнолыжных трасс</span>
-    </div>
+<header th:replace="~{fragments/layout :: header}">
 </header>
 
 <main class="container">
@@ -73,7 +64,7 @@
 
                     <option th:each="item : ${difficulties}"
                             th:value="${item}"
-                            th:text="${item}"
+                            th:text="${item.label}"
                             th:selected="${item == difficulty}">
                     </option>
 
@@ -91,7 +82,7 @@
 
                     <option th:each="item : ${statuses}"
                             th:value="${item}"
-                            th:text="${item}"
+                            th:text="${item.label}"
                             th:selected="${item == status}">
                     </option>
 
@@ -183,6 +174,7 @@
                 <th>Перепад, м</th>
                 <th>Статус</th>
                 <th>Описание</th>
+                <th>Избранное</th>
 
                 <th sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
                     Действия
@@ -196,12 +188,16 @@
 
                 <td th:text="${slope.id}"></td>
 
-                <td th:text="${slope.name}"></td>
+                <td>
+                    <a th:href="@{/slopes/{id}(id=${slope.id})}"
+                       th:text="${slope.name}">
+                    </a>
+                </td>
 
                 <td>
                     <span class="difficulty"
                           th:classappend="${slope.difficulty.name().toLowerCase()}"
-                          th:text="${slope.difficulty}">
+                          th:text="${slope.difficulty.label}">
                     </span>
                 </td>
 
@@ -225,6 +221,25 @@
 
                 <td th:text="${slope.description}"></td>
 
+                <td>
+                    <form method="post"
+                          th:action="@{/favorites/{id}/toggle(id=${slope.id})}">
+
+                        <button type="submit"
+                                class="favorite-button"
+                                th:classappend="${favoriteIds.contains(slope.id)
+                    ? 'active' : ''}"
+                                th:text="${favoriteIds.contains(slope.id)
+                    ? '★' : '☆'}"
+                                th:title="${favoriteIds.contains(slope.id)
+                    ? 'Удалить из избранного'
+                    : 'Добавить в избранное'}">
+
+                        </button>
+
+                    </form>
+                </td>
+
                 <td sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
 
                     <div class="action-buttons">
@@ -232,6 +247,11 @@
                         <a class="btn-edit"
                            th:href="@{/manage/slopes/{id}/edit(id=${slope.id})}">
                             Изменить
+                        </a>
+
+                        <a class="btn-edit"
+                           th:href="@{/manage/slopes/{id}/lifts(id=${slope.id})}">
+                            Подъёмники
                         </a>
 
                         <form th:action="@{/manage/slopes/{id}/delete(id=${slope.id})}"
@@ -263,8 +283,7 @@
 
 </main>
 
-<footer>
-    SkiGuide — учебный проект
+<footer th:replace="~{fragments/layout :: footer}">
 </footer>
 
 </body>

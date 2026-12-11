@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Избранное')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
+
+<main class="container dashboard">
+
+    <h2>Мои любимые трассы</h2>
+
+    <p>
+        Здесь находятся трассы, которые вы
+        добавили в избранное.
+    </p>
+
+    <div class="section-grid">
+
+        <div class="section-card"
+             th:each="slope : ${slopes}">
+
+            <span class="difficulty"
+                  th:classappend="${slope.difficulty.name().toLowerCase()}"
+                  th:text="${slope.difficulty.label}">
+            </span>
+
+            <h3 th:text="${slope.name}"></h3>
+
+            <p>
+                Длина:
+                <strong th:text="${slope.length + ' м'}">
+                </strong>
+            </p>
+
+            <p>
+                Перепад высот:
+                <strong th:text="${slope.elevationDrop + ' м'}">
+                </strong>
+            </p>
+
+            <p th:text="${slope.description}"></p>
+
+            <form method="post"
+                  th:action="@{/favorites/{id}/remove(id=${slope.id})}">
+
+                <button class="btn-delete" type="submit">
+                    Удалить из избранного
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="empty-state"
+         th:if="${#lists.isEmpty(slopes)}">
+
+        <h2>В избранном пока ничего нет</h2>
+
+        <p>Добавьте понравившиеся трассы из каталога.</p>
+
+        <a class="btn-edit" th:href="@{/slopes}">
+            Перейти к трассам
+        </a>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
+
+</body>
+</html>

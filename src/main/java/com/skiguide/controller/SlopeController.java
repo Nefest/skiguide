@@ -15,13 +15,27 @@ import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.skiguide.service.LiftService;
+import com.skiguide.service.FavoriteService;
+import com.skiguide.entity.Lift;
+import java.util.List;
+import java.security.Principal;
+
 @Controller
 public class SlopeController {
 
     private final SlopeService slopeService;
+    private final LiftService liftService;
+    private final FavoriteService favoriteService;
 
-    public SlopeController(SlopeService slopeService) {
+    public SlopeController(
+            SlopeService slopeService,
+            LiftService liftService,
+            FavoriteService favoriteService
+    ) {
         this.slopeService = slopeService;
+        this.liftService = liftService;
+        this.favoriteService = favoriteService;
     }
 
     @InitBinder("slope")
@@ -44,6 +58,7 @@ public class SlopeController {
             @RequestParam(required = false) ObjectStatus status,
             @RequestParam(defaultValue = "name") String sortBy,
             @RequestParam(defaultValue = "asc") String direction,
+            Principal principal,
             Model model
     ) {
 
@@ -72,6 +87,13 @@ public class SlopeController {
         model.addAttribute(
                 "statuses",
                 ObjectStatus.values()
+        );
+
+        model.addAttribute(
+                "favoriteIds",
+                favoriteService.findFavoriteIds(
+                        principal.getName()
+                )
         );
 
         return "slopes/list";
@@ -200,6 +222,72 @@ public class SlopeController {
         }
 
         return "redirect:/slopes";
+    }
+
+    @GetMapping("/manage/slopes/{id}/lifts")
+    public String connections(
+            @PathVariable Long id,
+            Model model
+    ) {
+
+        Slope slope = slopeService.findWithLifts(id);
+
+        model.addAttribute("slope", slope);
+        model.addAttribute("lifts", liftService.findAll());
+
+        model.addAttribute(
+                "selectedIds",
+                slope.getLifts()
+                        .stream()
+                        .map(Lift::getId)
+                        .toList()
+        );
+
+        return "slopes/connections";
+    }
+
+    @PostMapping("/manage/slopes/{id}/lifts")
+    public String updateConnections(
+            @PathVariable Long id,
+            @RequestParam(required = false) List<Long> liftIds,
+            RedirectAttributes redirectAttributes
+    ) {
+
+        try {
+
+            slopeService.updateLifts(
+                    id,
+                    liftIds == null ? List.of() : liftIds
+            );
+
+            redirectAttributes.addFlashAttribute(
+                    "success",
+                    "Связи с подъёмниками обновлены"
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+        }
+
+        return "redirect:/slopes";
+    }
+
+    @GetMapping("/slopes/{id}")
+    public String details(
+            @PathVariable Long id,
+            Model model
+    ) {
+
+        model.addAttribute(
+                "slope",
+                slopeService.findWithLifts(id)
+        );
+
+        return "slopes/details";
     }
 
     private void prepareForm(

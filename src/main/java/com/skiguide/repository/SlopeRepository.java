@@ -12,6 +12,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Optional;
+
 public interface SlopeRepository
         extends JpaRepository<Slope, Long> {
 
@@ -43,4 +45,12 @@ public interface SlopeRepository
             Sort sort
     );
 
+    @Query("""
+    SELECT DISTINCT s FROM Slope s
+    LEFT JOIN FETCH s.lifts
+    WHERE s.id = :id
+    """)
+    Optional<Slope> findWithLiftsById(
+            @Param("id") Long id
+    );
 }

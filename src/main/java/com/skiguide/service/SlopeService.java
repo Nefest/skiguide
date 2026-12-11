@@ -19,18 +19,24 @@ import org.springframework.data.domain.Sort;
 
 import java.util.Set;
 
+import com.skiguide.entity.Lift;
+import com.skiguide.repository.LiftRepository;
+
 @Service
 public class SlopeService {
 
     private final SlopeRepository slopeRepository;
     private final EntityManager entityManager;
+    private final LiftRepository liftRepository;
 
     public SlopeService(
             SlopeRepository slopeRepository,
-            EntityManager entityManager
+            EntityManager entityManager,
+            LiftRepository liftRepository
     ) {
         this.slopeRepository = slopeRepository;
         this.entityManager = entityManager;
+        this.liftRepository = liftRepository;
     }
 
     public List<Slope> findAll() {
@@ -44,6 +50,38 @@ public class SlopeService {
                                 "Трасса не найдена: " + id
                         )
                 );
+    }
+
+    public Slope findWithLifts(Long id) {
+
+        return slopeRepository.findWithLiftsById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Трасса не найдена"
+                        )
+                );
+    }
+
+    @Transactional
+    public void updateLifts(
+            Long slopeId,
+            List<Long> liftIds
+    ) {
+
+        Slope slope = findWithLifts(slopeId);
+
+        List<Lift> lifts = liftRepository.findAllById(liftIds);
+
+        if (lifts.size() != new java.util.HashSet<>(liftIds).size()) {
+            throw new IllegalArgumentException(
+                    "Один из подъёмников не найден"
+            );
+        }
+
+        slope.getLifts().clear();
+        slope.getLifts().addAll(lifts);
+
+        slopeRepository.save(slope);
     }
 
     @Transactional

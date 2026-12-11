@@ -1,132 +1,123 @@
 <!DOCTYPE html>
 <html lang="ru"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
+      xmlns:th="http://www.thymeleaf.org">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <title th:text="${title}">SkiGuide</title>
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Главная')}">
 </head>
 
 <body>
 
-
-<header class="header">
-
-    <div class="container header-content">
-
-        <div>
-            <h1>SkiGuide</h1>
-            <span>Горнолыжный курорт</span>
-        </div>
-
-        <div class="user-panel">
-            <div>
-                Пользователь:
-                <strong sec:authentication="name"></strong>
-            </div>
-
-            <small sec:authorize="hasRole('VISITOR')">
-                Посетитель
-            </small>
-
-            <small sec:authorize="hasRole('EMPLOYEE')">
-                Сотрудник
-            </small>
-
-            <small sec:authorize="hasRole('ADMIN')">
-                Администратор
-            </small>
-
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="btn-logout">
-                    Выйти
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <nav class="navigation container">
-
-        <a th:href="@{/}">Главная</a>
-
-        <a th:href="@{/slopes}">Трассы</a>
-
-        <a th:href="@{/lifts}">Подъёмники</a>
-
-        <a th:href="@{/tariffs}">Тарифы</a>
-
-        <a th:href="@{/weather}">Погода</a>
-
-        <a th:href="@{/admin/users}"
-           sec:authorize="hasRole('ADMIN')">
-            Пользователи
-        </a>
-
-    </nav>
+<header th:replace="~{fragments/layout :: header}">
 </header>
 
-<main class="container">
+<section class="resort-hero">
 
-    <section class="hero">
-        <h2>Добро пожаловать в SkiGuide!</h2>
+    <div class="container hero-content">
 
-        <p th:text="${description}">
-            Информационно-справочная система
-        </p>
+        <span class="hero-caption">
+            ГОРНОЛЫЖНЫЙ КУРОРТ
+        </span>
+
+        <h1>Твоя вершина начинается здесь</h1>
 
         <p>
-            Планируйте свой отдых, узнавайте
-            информацию о трассах, подъёмниках
-            и услугах курорта.
+            Актуальная информация о трассах,
+            подъёмниках, тарифах и погодных условиях.
         </p>
-    </section>
 
-    <section class="cards">
+        <a class="hero-button" th:href="@{/slopes}">
+            Посмотреть трассы
+        </a>
 
-        <article class="card">
+    </div>
+
+</section>
+
+<main class="container dashboard">
+
+    <h2>Курорт сегодня</h2>
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+            <span>Открытые трассы</span>
+            <strong th:text="${openSlopes + ' / ' + totalSlopes}">
+                0
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Работающие подъёмники</span>
+            <strong th:text="${openLifts}">0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Доступные тарифы</span>
+            <strong th:text="${totalTariffs}">0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Последняя температура</span>
+            <strong th:text="${weather != null
+                ? weather.temperature + ' °C'
+                : 'Нет данных'}">
+            </strong>
+        </div>
+
+    </div>
+
+    <h2>Разделы курорта</h2>
+
+    <div class="section-grid">
+
+        <a class="section-card" th:href="@{/slopes}">
+            <span class="section-icon">⛷</span>
             <h3>Горнолыжные трассы</h3>
-            <p>
-                Сложность, протяжённость
-                и состояние трасс.
-            </p>
-            <a th:href="@{/slopes}">
-                Посмотреть трассы →
-            </a>
-        </article>
+            <p>Сложность, длина, перепад высот
+                и текущий статус.</p>
+            <span class="section-link">Перейти →</span>
+        </a>
 
-        <article class="card">
+        <a class="section-card" th:href="@{/lifts}">
+            <span class="section-icon">🚡</span>
             <h3>Подъёмники</h3>
-            <p>
-                Режим работы и доступность
-                подъёмников.
-            </p>
-        </article>
+            <p>Типы подъёмников и режим работы.</p>
+            <span class="section-link">Перейти →</span>
+        </a>
 
-        <article class="card">
+        <a class="section-card" th:href="@{/tariffs}">
+            <span class="section-icon">🎫</span>
             <h3>Тарифы</h3>
-            <p>
-                Стоимость ски-пассов
-                и услуг курорта.
-            </p>
-        </article>
+            <p>Стоимость ски-пассов и услуг.</p>
+            <span class="section-link">Перейти →</span>
+        </a>
 
-    </section>
+        <a class="section-card" th:href="@{/weather}">
+            <span class="section-icon">❄</span>
+            <h3>Погодные условия</h3>
+            <p>Температура, ветер и снежный покров.</p>
+            <span class="section-link">Перейти →</span>
+        </a>
 
-    <section class="status">
-        Приложение успешно запущено.
-    </section>
+        <a class="section-card" th:href="@{/favorites}">
+            <span class="section-icon">★</span>
+            <h3>Избранное</h3>
+            <p>Твои любимые горнолыжные трассы.</p>
+            <span class="section-link">Перейти →</span>
+        </a>
+
+        <a class="section-card" th:href="@{/about}">
+            <span class="section-icon">ℹ</span>
+            <h3>О проекте</h3>
+            <p>Информация о разработчике системы.</p>
+            <span class="section-link">Перейти →</span>
+        </a>
+
+    </div>
 
 </main>
 
-<footer>
-    SkiGuide — учебный проект
+<footer th:replace="~{fragments/layout :: footer}">
 </footer>
 
 </body>

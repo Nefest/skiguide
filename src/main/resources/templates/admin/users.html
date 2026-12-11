@@ -3,22 +3,12 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<head>
-  <meta charset="UTF-8">
-
-  <title>Пользователи — SkiGuide</title>
-
-  <link rel="stylesheet"
-        th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Горнолыжные трассы')}">
 </head>
 
 <body>
 
-<header class="header">
-  <div class="container">
-    <h1>SkiGuide</h1>
-    <span>Панель администратора</span>
-  </div>
+<header th:replace="~{fragments/layout :: header}">
 </header>
 
 <main class="container">
@@ -204,8 +194,7 @@
 
 </main>
 
-<footer>
-  SkiGuide — учебный проект
+<footer th:replace="~{fragments/layout :: footer}">
 </footer>
 
 </body>
