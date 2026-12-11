@@ -37,12 +37,14 @@
             <a th:href="@{/tariffs}">Тарифы</a>
             <a th:href="@{/weather}">Погода</a>
             <a th:href="@{/favorites}">Избранное</a>
-
+            <a th:href="@{/statistics}"
+               sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')">
+                Статистика
+            </a>
             <a th:href="@{/admin/users}"
                sec:authorize="hasRole('ADMIN')">
                 Пользователи
             </a>
-
             <a th:href="@{/about}">Об авторе</a>
 
         </nav>

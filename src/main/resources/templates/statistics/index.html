@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Статистика')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: header}">
+</header>
+
+<main class="container dashboard">
+
+    <h1>Статистика курорта</h1>
+
+    <p class="statistics-description">
+        Сводные показатели состояния курорта
+        и пользовательской активности.
+    </p>
+
+    <!-- Основные показатели -->
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+            <span>Всего трасс</span>
+            <strong th:text="${stats.totalSlopes}"></strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Открытые трассы</span>
+            <strong th:text="${stats.openSlopes
+                + ' / ' + stats.totalSlopes}">
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Доля открытых трасс</span>
+            <strong th:text="${#numbers.formatDecimal(
+                stats.openSlopePercent, 1, 1) + '%'}">
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Протяжённость трасс</span>
+            <strong th:text="${#numbers.formatDecimal(
+                stats.totalLength / 1000.0, 1, 2) + ' км'}">
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Работающие подъёмники</span>
+            <strong th:text="${stats.openLifts
+                + ' / ' + stats.totalLifts}">
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Средняя стоимость тарифа</span>
+            <strong th:text="${#numbers.formatDecimal(
+                stats.averagePrice, 1, 2) + ' ₽'}">
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- Диаграммы -->
+
+    <h2>Состояние инфраструктуры</h2>
+
+    <div class="charts-grid">
+
+        <section class="chart-card">
+
+            <h3>Распределение трасс по сложности</h3>
+
+            <div class="chart-container">
+                <canvas id="difficultyChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="chart-card">
+
+            <h3>Статусы подъёмников</h3>
+
+            <div class="chart-container">
+                <canvas id="liftStatusChart"></canvas>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Погодные графики -->
+
+    <h2>Погодные условия</h2>
+
+    <div class="charts-grid">
+
+        <section class="chart-card">
+
+            <h3>Динамика температуры</h3>
+
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="chart-card">
+
+            <h3>Высота снежного покрова</h3>
+
+            <div class="chart-container">
+                <canvas id="snowChart"></canvas>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Популярность трасс -->
+
+    <h2>Пользовательская активность</h2>
+
+    <section class="chart-card">
+
+        <h3>Топ-5 популярных трасс</h3>
+
+        <p>По количеству добавлений в избранное.</p>
+
+        <div class="chart-container"
+             th:unless="${#lists.isEmpty(stats.popularSlopeLabels)}">
+
+            <canvas id="popularityChart"></canvas>
+
+        </div>
+
+        <p class="empty-state"
+           th:if="${#lists.isEmpty(stats.popularSlopeLabels)}">
+
+            Пока недостаточно данных о популярности трасс.
+
+        </p>
+
+    </section>
+
+    <!-- Сводная таблица -->
+
+    <h2>Сводные показатели</h2>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>Показатель</th>
+                <th>Значение</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr>
+                <td>Всего трасс</td>
+                <td th:text="${stats.totalSlopes}"></td>
+            </tr>
+
+            <tr>
+                <td>Открытые трассы</td>
+                <td th:text="${stats.openSlopes}"></td>
+            </tr>
+
+            <tr>
+                <td>Закрытые трассы</td>
+                <td th:text="${stats.closedSlopes}"></td>
+            </tr>
+
+            <tr>
+                <td>Трассы на обслуживании</td>
+                <td th:text="${stats.maintenanceSlopes}"></td>
+            </tr>
+
+            <tr>
+                <td>Средняя длина трассы</td>
+                <td th:text="${#numbers.formatDecimal(
+                        stats.averageLength, 1, 1) + ' м'}">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Всего подъёмников</td>
+                <td th:text="${stats.totalLifts}"></td>
+            </tr>
+
+            <tr>
+                <td>Всего тарифов</td>
+                <td th:text="${stats.totalTariffs}"></td>
+            </tr>
+
+            <tr>
+                <td>Минимальная стоимость тарифа</td>
+                <td th:text="${stats.minPrice + ' ₽'}"></td>
+            </tr>
+
+            <tr>
+                <td>Максимальная стоимость тарифа</td>
+                <td th:text="${stats.maxPrice + ' ₽'}"></td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}">
+</footer>
+
+<script th:src="@{/js/chart.umd.min.js}"></script>
+
+<script th:inline="javascript">
+
+    const difficultyLabels =
+        /*[[${stats.difficultyLabels}]]*/ [];
+
+    const difficultyCounts =
+        /*[[${stats.difficultyCounts}]]*/ [];
+
+    const liftStatusLabels =
+        /*[[${stats.liftStatusLabels}]]*/ [];
+
+    const liftStatusCounts =
+        /*[[${stats.liftStatusCounts}]]*/ [];
+
+    const weatherLabels =
+        /*[[${stats.weatherLabels}]]*/ [];
+
+    const temperatures =
+        /*[[${stats.temperatures}]]*/ [];
+
+    const snowDepths =
+        /*[[${stats.snowDepths}]]*/ [];
+
+    const popularSlopeLabels =
+        /*[[${stats.popularSlopeLabels}]]*/ [];
+
+    const popularSlopeCounts =
+        /*[[${stats.popularSlopeCounts}]]*/ [];
+
+    Chart.defaults.font.family = 'Arial, sans-serif';
+    Chart.defaults.color = '#637587';
+
+    new Chart(
+    document.getElementById('difficultyChart'),
+    {
+        type: 'doughnut',
+
+        data: {
+            labels: difficultyLabels,
+
+            datasets: [{
+                data: difficultyCounts,
+
+                backgroundColor: [
+                    '#29965A',
+                    '#367DD8',
+                    '#D74848',
+                    '#252525'
+                ],
+
+                borderWidth: 3,
+                borderColor: '#FFFFFF'
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    }
+);
+
+    new Chart(
+    document.getElementById('liftStatusChart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: liftStatusLabels,
+
+            datasets: [{
+                label: 'Количество подъёмников',
+                data: liftStatusCounts,
+
+                backgroundColor: [
+                    '#29965A',
+                    '#D74848',
+                    '#E6A23C'
+                ],
+
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    }
+);
+
+    new Chart(
+    document.getElementById('temperatureChart'),
+    {
+        type: 'line',
+
+        data: {
+            labels: weatherLabels,
+
+            datasets: [{
+                label: 'Температура, °C',
+                data: temperatures,
+
+                borderColor: '#367DD8',
+                backgroundColor: 'rgba(54, 125, 216, 0.12)',
+
+                borderWidth: 3,
+                pointRadius: 4,
+
+                fill: true,
+                tension: 0
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Температура, °C'
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    }
+);
+
+    new Chart(
+    document.getElementById('snowChart'),
+    {
+        type: 'line',
+
+        data: {
+            labels: weatherLabels,
+
+            datasets: [{
+                label: 'Высота снега, см',
+                data: snowDepths,
+
+                borderColor: '#2996B5',
+                backgroundColor: 'rgba(41, 150, 181, 0.15)',
+
+                borderWidth: 3,
+                pointRadius: 4,
+
+                fill: true,
+                tension: 0
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: 'Высота снега, см'
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    }
+);
+
+    const popularityCanvas =
+    document.getElementById('popularityChart');
+
+if (popularityCanvas) {
+
+    new Chart(
+        popularityCanvas,
+        {
+            type: 'bar',
+
+            data: {
+                labels: popularSlopeLabels,
+
+                datasets: [{
+                    label: 'Добавлений в избранное',
+                    data: popularSlopeCounts,
+                    backgroundColor: '#3679AE',
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    x: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        }
+    );
+}
+
+</script>
+
+</body>
+</html>

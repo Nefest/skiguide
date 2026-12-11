@@ -17,6 +17,8 @@ public interface WeatherRepository
 
     Optional<Weather> findFirstByOrderByUpdatedAtDesc();
 
+    List<Weather> findTop30ByOrderByUpdatedAtDesc();
+
     @Query("""
     SELECT w FROM Weather w
     WHERE (:minTemp IS NULL OR w.temperature >= :minTemp)

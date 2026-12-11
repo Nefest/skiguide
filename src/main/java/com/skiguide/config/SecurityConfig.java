@@ -42,8 +42,10 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 "/manage/**",
+                                "/statistics",
                                 "/statistics/**"
-                        ).hasAnyRole("EMPLOYEE", "ADMIN")
+                        )
+                        .hasAnyRole("EMPLOYEE", "ADMIN")
 
                         .anyRequest().authenticated()
                 )

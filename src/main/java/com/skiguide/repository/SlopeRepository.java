@@ -53,4 +53,18 @@ public interface SlopeRepository
     Optional<Slope> findWithLiftsById(
             @Param("id") Long id
     );
+
+    long countByDifficulty(Difficulty difficulty);
+
+    @Query("""
+    SELECT COALESCE(SUM(s.length), 0)
+    FROM Slope s
+    """)
+    Long sumTotalLength();
+
+    @Query("""
+    SELECT COALESCE(AVG(s.length), 0)
+    FROM Slope s
+    """)
+    Double averageLength();
 }

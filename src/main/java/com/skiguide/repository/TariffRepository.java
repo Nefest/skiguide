@@ -32,4 +32,22 @@ public interface TariffRepository
             @Param("maxPrice") BigDecimal maxPrice,
             Sort sort
     );
+
+    @Query("""
+    SELECT COALESCE(AVG(t.price), 0)
+    FROM Tariff t
+    """)
+    Double averagePrice();
+
+    @Query("""
+    SELECT COALESCE(MIN(t.price), 0)
+    FROM Tariff t
+    """)
+    BigDecimal minPrice();
+
+    @Query("""
+    SELECT COALESCE(MAX(t.price), 0)
+    FROM Tariff t
+    """)
+    BigDecimal maxPrice();
 }

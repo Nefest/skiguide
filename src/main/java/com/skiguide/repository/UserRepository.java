@@ -2,6 +2,7 @@ package com.skiguide.repository;
 
 import com.skiguide.entity.User;
 import com.skiguide.entity.enums.Role;
+import com.skiguide.dto.PopularSlopeDto;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,9 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
-
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -53,5 +52,20 @@ public interface UserRepository
     """)
     Optional<User> findWithFavoritesByUsername(
             @Param("username") String username
+    );
+
+    @Query("""
+    SELECT new com.skiguide.dto.PopularSlopeDto(
+        s.id,
+        s.name,
+        COUNT(u.id)
+    )
+    FROM User u
+    JOIN u.favorites s
+    GROUP BY s.id, s.name
+    ORDER BY COUNT(u.id) DESC, s.id ASC
+    """)
+    List<PopularSlopeDto> findPopularSlopes(
+            Pageable pageable
     );
 }
