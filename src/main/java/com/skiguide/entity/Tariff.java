@@ -17,7 +17,7 @@ public class Tariff {
     @Column(nullable = false)
     private String name;
 
-    @NotNull
+    @NotNull(message = "Введите стоимость")
     @DecimalMin(value = "0.00")
     @Column(nullable = false, precision = 10, scale = 2)
     @Digits(integer = 8, fraction = 2)

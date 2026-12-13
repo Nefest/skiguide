@@ -20,11 +20,17 @@ import org.springframework.data.domain.Sort;
 
 import java.util.Set;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+
+    private static final Logger log =
+            LoggerFactory.getLogger(UserService.class);
 
     public UserService(
             UserRepository userRepository,
@@ -59,6 +65,16 @@ public class UserService {
                 .getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new IllegalArgumentException(
                     "Пароль превышает допустимую длину"
+            );
+        }
+
+        String username = dto.getUsername().trim();
+
+        if ("admin".equalsIgnoreCase(username)
+                || "employee".equalsIgnoreCase(username)) {
+
+            throw new IllegalArgumentException(
+                    "Данное имя пользователя зарезервировано"
             );
         }
 
@@ -99,9 +115,19 @@ public class UserService {
             );
         }
 
+        Role oldRole = user.getRole();
+
         user.setRole(role);
 
         userRepository.save(user);
+
+        log.info(
+                "Role changed: administrator={}, userId={}, oldRole={}, newRole={}",
+                currentUsername,
+                userId,
+                oldRole,
+                role
+        );
     }
 
     public List<User> search(

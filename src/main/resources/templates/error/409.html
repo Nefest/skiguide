@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Конфликт данных')}">
+</head>
+
+<body>
+
+<main class="error-page">
+
+    <div class="error-card">
+
+        <div class="error-code">409</div>
+
+        <h1>Конфликт данных</h1>
+
+        <p>
+            Операция не может быть выполнена из-за ограничений базы данных.
+        </p>
+
+        <a class="btn-primary" th:href="@{/}">
+            На главную
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

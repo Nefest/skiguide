@@ -1,40 +1,31 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <meta charset="UTF-8">
-
-    <title>Доступ запрещён — SkiGuide</title>
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Доступ запрещён')}">
 </head>
 
-<body class="auth-page">
+<body>
 
-<div class="auth-card">
+<main class="error-page">
 
-    <div class="auth-logo">
-        <h1>403</h1>
+    <div class="error-card">
+
+        <div class="error-code">403</div>
+
+        <h1>Доступ запрещён</h1>
+
+        <p>
+            У вас недостаточно прав для просмотра этой страницы.
+        </p>
+
+        <a class="btn-primary" th:href="@{/}">
+            На главную
+        </a>
+
     </div>
 
-    <h2>Доступ запрещён</h2>
-
-    <p>
-        У вашей учётной записи недостаточно прав
-        для просмотра этой страницы.
-    </p>
-
-    <p>
-        Если вам необходим доступ, обратитесь
-        к администратору системы.
-    </p>
-
-    <a th:href="@{/}">
-        Вернуться на главную
-    </a>
-
-</div>
+</main>
 
 </body>
 </html>

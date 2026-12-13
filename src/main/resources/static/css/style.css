@@ -946,3 +946,50 @@ main {
     }
 
 }
+
+/* Страницы ошибок */
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #142d45,
+        #438cc7
+    );
+}
+
+.error-card {
+    background: white;
+    padding: 45px;
+    border-radius: 16px;
+    text-align: center;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.error-code {
+    font-size: 90px;
+    font-weight: bold;
+    color: #3679ae;
+}
+
+.error-card h1 {
+    color: #142d45;
+    font-size: 28px;
+}
+
+.error-card p {
+    color: #637587;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.error-card a {
+    display: inline-block;
+    text-decoration: none;
+}

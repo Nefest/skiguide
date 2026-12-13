@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <meta charset="UTF-8">
-    <title>Страница не найдена — SkiGuide</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+<head th:replace="~{fragments/layout :: head('Страница не найдена')}">
 </head>
 
-<body class="auth-page">
+<body>
 
-<div class="auth-card">
+<main class="error-page">
 
-    <div class="auth-logo">
-        <h1>404</h1>
+    <div class="error-card">
+
+        <div class="error-code">404</div>
+
+        <h1>Страница не найдена</h1>
+
+        <p>
+            Запрашиваемая страница не существует
+            или была удалена.
+        </p>
+
+        <a class="btn-primary" th:href="@{/}">
+            На главную
+        </a>
+
     </div>
 
-    <h2>Объект не найден</h2>
-
-    <p>
-        Запрашиваемая страница или запись
-        не существует либо была удалена.
-    </p>
-
-    <a th:href="@{/}">
-        Вернуться на главную
-    </a>
-
-</div>
+</main>
 
 </body>
 </html>

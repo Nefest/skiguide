@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Некорректный запрос')}">
+</head>
+
+<body>
+
+<main class="error-page">
+
+    <div class="error-card">
+
+        <div class="error-code">400</div>
+
+        <h1>Некорректный запрос</h1>
+
+        <p>
+            Проверьте введённые данные.
+        </p>
+
+        <a class="btn-primary" th:href="@{/}">
+            На главную
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

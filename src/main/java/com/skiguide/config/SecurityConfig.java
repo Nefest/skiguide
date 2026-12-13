@@ -26,6 +26,7 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+
                 .authorizeHttpRequests(auth -> auth
 
                         .requestMatchers(
@@ -34,7 +35,8 @@ public class SecurityConfig {
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
-                                "/error"
+                                "/error",
+                                "/error/403"
                         ).permitAll()
 
                         .requestMatchers("/admin/**")
@@ -47,10 +49,12 @@ public class SecurityConfig {
                         )
                         .hasAnyRole("EMPLOYEE", "ADMIN")
 
-                        .anyRequest().authenticated()
+                        .anyRequest()
+                        .authenticated()
                 )
 
                 .formLogin(form -> form
+
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
                         .defaultSuccessUrl("/", true)
@@ -59,13 +63,43 @@ public class SecurityConfig {
                 )
 
                 .logout(logout -> logout
+
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
+                )
+
+                .exceptionHandling(errors -> errors
+
+                        .accessDeniedPage("/error/403")
+                )
+
+                .sessionManagement(session -> session
+
+                        .sessionFixation(fixation ->
+                                fixation.changeSessionId()
+                        )
                 );
+
+        http.headers(headers -> headers
+
+                .contentSecurityPolicy(csp -> csp
+
+                        .policyDirectives(
+                                "default-src 'self'; " +
+                                        "script-src 'self' 'unsafe-inline'; " +
+                                        "style-src 'self' 'unsafe-inline'; " +
+                                        "img-src 'self' data:; " +
+                                        "object-src 'none'; " +
+                                        "frame-ancestors 'none'; " +
+                                        "base-uri 'self'; " +
+                                        "form-action 'self'"
+                        )
+                )
+        );
 
         return http.build();
     }
